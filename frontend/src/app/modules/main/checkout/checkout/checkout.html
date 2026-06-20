@@ -1,0 +1,90 @@
+<div class="max-w-3xl mx-auto p-8">
+
+  <h1
+    class="text-4xl font-bold mb-8"
+  >
+    Checkout
+  </h1>
+
+  <form
+    [formGroup]="checkoutForm"
+
+    (ngSubmit)="placeOrder()"
+
+    class="bg-white p-8 rounded-2xl shadow"
+  >
+
+    <div class="grid gap-5">
+
+      <input
+        formControlName="fullName"
+        placeholder="Full Name"
+        class="border p-4 rounded-xl"
+      />
+
+      <input
+        formControlName="phone"
+        placeholder="Phone Number"
+        class="border p-4 rounded-xl"
+      />
+
+      <textarea
+        formControlName="addressLine"
+        placeholder="Address"
+        class="border p-4 rounded-xl"
+      ></textarea>
+
+      <input
+        formControlName="city"
+        placeholder="City"
+        class="border p-4 rounded-xl"
+      />
+
+      <input
+        formControlName="state"
+        placeholder="State"
+        class="border p-4 rounded-xl"
+      />
+
+      <input
+        formControlName="pincode"
+        placeholder="Pincode"
+        class="border p-4 rounded-xl"
+      />
+
+      <select
+        formControlName="paymentMethod"
+        class="border p-4 rounded-xl"
+      >
+
+        <option>
+          Cash On Delivery
+        </option>
+
+        <option>
+          UPI
+        </option>
+
+        <option>
+          Card
+        </option>
+
+        <option>
+          Net Banking
+        </option>
+
+      </select>
+
+      <button
+        type="submit"
+
+        class="bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold"
+      >
+        Place Order
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

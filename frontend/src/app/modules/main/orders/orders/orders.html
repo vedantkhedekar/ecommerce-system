@@ -1,0 +1,101 @@
+<div class="p-8">
+
+  <h1
+    class="text-4xl font-bold mb-8"
+  >
+    Orders
+  </h1>
+
+  <div
+    *ngFor="let order of orders"
+    class="bg-white rounded-2xl shadow p-6 mb-6"
+  >
+
+    <h2
+      class="text-2xl font-bold"
+    >
+      {{ order.address?.fullName }}
+    </h2>
+
+    <p>
+      {{ order.address?.phone }}
+    </p>
+
+    <p>
+      {{ order.address?.addressLine }}
+    </p>
+
+    <p>
+      {{ order.address?.city }}
+      ,
+      {{ order.address?.state }}
+    </p>
+
+    <p>
+      Pincode:
+      {{ order.address?.pincode }}
+    </p>
+
+    <p class="mt-4">
+
+      Payment:
+
+      <span
+        class="font-semibold"
+      >
+        {{ order.paymentMethod }}
+      </span>
+
+    </p>
+
+    <p class="mt-2">
+
+      Total:
+
+      <span
+        class="font-semibold text-blue-600"
+      >
+        ₹{{ order.totalAmount }}
+      </span>
+
+    </p>
+
+    <div class="mt-4">
+
+      <label
+        class="font-semibold"
+      >
+        Status
+      </label>
+
+      <select
+
+        [ngModel]="
+          order.status
+        "
+
+        (ngModelChange)="
+          updateStatus(
+            order._id,
+            $event
+          )
+        "
+
+        class="border rounded-xl p-3 ml-3"
+      >
+
+        <option
+          *ngFor="
+            let status of statuses;
+          "
+        >
+          {{ status }}
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+</div>

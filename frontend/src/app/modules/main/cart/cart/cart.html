@@ -1,0 +1,78 @@
+  <div class="p-8">
+
+    <h1 class="text-3xl font-bold mb-6">
+      My Cart
+    </h1>
+
+    <div
+      *ngIf="cartItems.length === 0"
+      class="bg-white rounded-xl p-8 text-center shadow"
+    >
+      <p class="text-gray-500">
+        Your cart is empty
+      </p>
+    </div>
+
+    <div
+      *ngFor="let item of cartItems"
+      class="bg-white rounded-2xl shadow p-6 mb-4 flex justify-between items-center"
+    >
+
+      <div class="flex items-center gap-6">
+
+        <img
+          [src]="'http://localhost:5000/uploads/' + item.product?.image"
+          [alt]="item.product?.name"
+          class="w-28 h-28 object-cover rounded-xl border border-gray-200 shadow-sm"
+        />
+
+        <div>
+
+          <h2 class="text-2xl font-semibold">
+            {{ item.product?.name }}
+          </h2>
+
+          <p class="text-gray-500 mt-1">
+            {{ item.product?.description }}
+          </p>
+
+          <p class="text-blue-600 font-bold text-xl mt-3">
+            ₹{{ item.product?.price }}
+          </p>
+
+          <p class="text-sm text-gray-500 mt-2">
+            Quantity: {{ item.quantity }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <button
+        (click)="removeItem(item.product._id)"
+        class="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-xl transition-all duration-300"
+      >
+        Remove
+      </button>
+
+    </div>
+
+    <!-- CHECKOUT BUTTON -->
+
+    <div
+      *ngIf="cartItems.length > 0"
+      class="mt-8 flex justify-end"
+    >
+
+      <button
+
+        routerLink="/main/checkout"
+
+        class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300"
+      >
+        Checkout
+      </button>
+
+    </div>
+
+  </div>
